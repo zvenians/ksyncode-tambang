@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ksyncode — Sewa Alat Berat Tambang Kalimantan</title>
+    <meta
+      name="description"
+      content="Bandingkan alat berat tambang dan susun estimasi sewa per jam untuk proyek di Kalimantan. Demo portofolio ksyncode."
+    />
+    <link
+      rel="preload"
+      as="font"
+      href="display.woff2"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <section id="beranda">
+        <img
+          id="cover"
+          fetchpriority="high"
+          width="1600"
+          height="900"
+          src="excavator.webp"
+          alt="Ekskavator di area tambang terbuka"
+        />
+        <header>
+          <a href="#beranda" class="logo"
+            ><svg viewBox="0 0 52 42" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M9 1h12l-9 40H0zm13 20L39 1h13L34 21l10 20H30z"
+              />
+              <path fill="#f4ad00" d="M23 1h10L20 16z" /></svg
+            >ksyncode</a
+          >
+          <nav>
+            <a href="#beranda">Beranda</a><a href="#armada">Armada</a
+            ><a href="#layanan">Layanan</a><a href="#tentang">Tentang Kami</a
+            ><a href="#faq">FAQ</a>
+          </nav>
+          <button class="outline" onclick="plan()">
+            <svg viewBox="0 0 24 24">
+              <path d="M5 3h10l4 4v14H5z M14 3v6h5M9 12h6m-6 4h5" /></svg
+            >Daftar sewa <b id="count">0</b></button
+          ><button id="menu" aria-label="Menu navigasi" aria-expanded="false">
+            ☰
+          </button>
+        </header>
+        <div class="intro">
+          <div class="tag">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="21"
+              height="21"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+              /></svg
+            >Balikpapan, Kalimantan Timur
+          </div>
+          <h1>Sewa alat berat<br />tambang<span>.</span></h1>
+          <p>
+            Bandingkan unit dan hitung biaya sewa untuk proyek tambang Anda di
+            Kalimantan.
+          </p>
+          <div class="actions">
+            <a class="primary" href="#armada">Lihat armada</a
+            ><button class="link" onclick="plan()">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="21"
+                height="21"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M6 2h12q2 0 2 2v16q0 2-2 2H6q-2 0-2-2V4q0-2 2-2ZM8 6h8v3H8ZM8 13v.2M12 13v.2M16 13v.2M8 17v.2M12 17v.2M16 17v.2"
+                /></svg
+              >Hitung biaya
+            </button>
+          </div>
+        </div>
+        <div class="controls">
+          <button
+            class="circle"
+            aria-label="Unit sebelumnya"
+            onclick="slide(-1)"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="21"
+              height="21"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M15 5l-7 7 7 7" />
+            </svg></button
+          ><button
+            class="circle"
+            aria-label="Unit berikutnya"
+            onclick="slide(1)"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="21"
+              height="21"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M9 5l7 7-7 7" />
+            </svg></button
+          ><strong id="num">01</strong>
+          <div class="track"></div>
+          06
+          <button
+            id="caption"
+            onclick="detail(order[current])"
+            aria-live="polite"
+          ></button>
+        </div>
+      </section>
+      <section id="armada" class="pad">
+        <div class="row">
+          <h2>Katalog armada</h2>
+          <button class="outline" onclick="comparison()">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="21"
+              height="21"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M8 3v18M4 6h8M16 3v18M12 16h8" /></svg
+            >Bandingkan <b id="cc">0</b>
+          </button>
+        </div>
+        <p class="note">
+          Demo portofolio · Gambar, spesifikasi, stok, dan harga merupakan
+          ilustrasi.
+        </p>
+        <div class="filters">
+          <input
+            id="search"
+            type="search"
+            aria-label="Cari unit"
+            placeholder="Cari jenis atau kode unit"
+          /><select id="job" aria-label="Jenis pekerjaan">
+            <option value="">Semua pekerjaan</option>
+            <option>Gali dan muat</option>
+            <option>Angkut material</option>
+            <option>Penataan lahan</option>
+            <option>Jalan tambang</option></select
+          ><select id="sort" aria-label="Urutan">
+            <option>Urutan awal</option>
+            <option>Tarif terendah</option>
+            <option>Tarif tertinggi</option></select
+          ><label><input type="checkbox" id="ready" /> Siap sewa</label>
+        </div>
+        <div class="colheads">
+          <span>Jenis alat</span><span>Spesifikasi</span><span>Tarif dasar</span
+          ><span>Stok unit</span><span>Bandingkan</span>
+        </div>
+        <div id="units"></div>
+      </section>
+      <section id="layanan" class="pad split">
+        <div>
+          <div class="tag">Layanan sewa</div>
+          <h2>Dari depo hingga ke lokasi proyek</h2>
+          <button class="primary" onclick="plan()">Susun estimasi</button>
+        </div>
+        <div>
+          <details open>
+            <summary>Sewa unit dan operator</summary>
+            <p>
+              Sewa unit saja jika Anda memiliki operator sendiri. Untuk sewa
+              dengan operator, cantumkan pola kerja dan kebutuhan pergantian sif
+              pada catatan proyek.
+            </p>
+          </details>
+          <details>
+            <summary>Mobilisasi dan demobilisasi</summary>
+            <p>
+              Pengiriman dari Balikpapan dan pengembalian unit dihitung terpisah
+              dari tarif kerja. Siapkan titik bongkar, akses jalan, serta batas
+              tinggi dan lebar jalur untuk pemeriksaan rute.
+            </p>
+          </details>
+          <details>
+            <summary>Perawatan di lapangan</summary>
+            <p>
+              Jadwal servis mengikuti catatan jam mesin. Untuk permintaan
+              mekanik, sertakan kode unit, lokasi, jam mesin terakhir, serta
+              rincian kendala dalam laporan ke pengawas proyek.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section id="tentang" class="split pad">
+        <img
+          src="team.webp"
+          alt="Ilustrasi tim lapangan memeriksa rencana kerja"
+          width="600"
+          height="400"
+          loading="lazy"
+        />
+        <div>
+          <div class="tag">Tentang ksyncode</div>
+          <h2>Berbasis di Balikpapan</h2>
+          <p>
+            ksyncode menyewakan alat berat untuk kontraktor tambang di
+            Kalimantan. Tim proyek dapat menyusun kombinasi unit dari pembukaan
+            lahan hingga pengangkutan material.
+          </p>
+          <p>
+            Untuk lokasi di luar Kalimantan Timur, rute angkut dan dukungan
+            mekanik perlu dikonfirmasi sebelum kontrak disepakati.
+          </p>
+        </div>
+      </section>
+      <section id="faq" class="pad split">
+        <h2>Pertanyaan sewa</h2>
+        <div>
+          <details>
+            <summary>Bagaimana jam sewa dihitung?</summary>
+            <p>
+              Simulasi memakai minimum 100 jam per unit untuk satu periode sewa.
+              Jika proyeksi pemakaian 120 jam, biaya unit dihitung untuk 120
+              jam. Pencatatan aktual mengikuti meter jam mesin dan kesepakatan
+              kontrak.
+            </p>
+          </details>
+          <details>
+            <summary>Apa saja yang belum termasuk tarif?</summary>
+            <p>
+              BBM, pajak, akomodasi kru, dan izin akses lokasi belum termasuk.
+              Biaya operator dan angkutan dapat ditambahkan melalui Daftar Sewa.
+            </p>
+          </details>
+          <details>
+            <summary>Apa yang perlu disiapkan untuk penawaran?</summary>
+            <p>
+              Isi nama perusahaan, kontak, lokasi, tanggal, serta jam kerja.
+              Tambahkan karakteristik material dan kondisi jalan pada catatan.
+              Unduh permintaan untuk dibagikan ke penyedia.
+            </p>
+          </details>
+          <details>
+            <summary>Apakah unit langsung dipesan?</summary>
+            <p>
+              Demo ini menyimpan daftar di peramban Anda. Tidak ada pemesanan
+              atau pengiriman data ke penyedia. Ketersediaan aktual memerlukan
+              konfirmasi jadwal dan kontrak.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      ksyncode &nbsp; / &nbsp; Demo portofolio
+      <a href="#beranda">Kembali ke atas</a>
+    </footer>
+    <dialog aria-labelledby="heading">
+      <div class="top">
+        <h3 id="heading"></h3>
+        <button aria-label="Tutup" onclick="dlg.close()">×</button>
+      </div>
+      <div id="panel"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <article id="paper"></article>
+  </body>
+</html>
